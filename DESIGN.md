@@ -112,7 +112,6 @@ The presentation format is Quarto RevealJS (`theme: simple`). Custom styles are 
 - **Library Comparison Cards:** Fenced divs styled with a white background, 2px solid border (`#e92063` for Pydantic or `#3e67b1` for Zod), 15px border radius, and a subtle card shadow (`0 4px 6px rgba(0,0,0,0.1)`).
 - **Goal Cards:** Centred pill-shaped containers with `#fffbc1` background and 25px border radius.
 - **Callouts:** Full-width Quarto callout blocks customized with ColorBrewer-derived purple and gold tints.
-- **Icons:** Inline SVG mask spans (`.deck-icon`) powered by Font Awesome Free path data in `currentColor`.
 
 ## Do's and Don'ts
 
