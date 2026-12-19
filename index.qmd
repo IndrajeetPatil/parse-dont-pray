@@ -30,7 +30,14 @@ format:
 execute:
   echo: true
   eval: false
-keywords: ["data-validation", "pydantic", "zod", "python", "typescript", "software-engineering", "type-safety"]
+keywords:
+  - "data-validation"
+  - "pydantic"
+  - "zod"
+  - "python"
+  - "typescript"
+  - "software-engineering"
+  - "type-safety"
 description-meta: "Explore the benefits of data validation libraries like Pydantic and Zod. Learn how they improve readability, type safety, testing, security, and maintainability in your applications."
 license: "CC0 1.0 Universal"
 pagetitle: "Parse, Don't Pray: The Case for Data Validation"
