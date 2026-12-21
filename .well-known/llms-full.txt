@@ -1,10 +1,31 @@
 # Parse, Don't Pray: The Case for Data Validation
 
-This is the well-known discovery copy for agentic assistants.
-
-Canonical slides: https://www.indrapatil.com/parse-dont-pray/
-Root llms.txt: https://www.indrapatil.com/parse-dont-pray/llms.txt
-Root llms-full.txt: https://www.indrapatil.com/parse-dont-pray/llms-full.txt
+Author: Indrajeet Patil
+Format: Quarto RevealJS presentation
+Canonical URL: https://www.indrapatil.com/parse-dont-pray/
 Source: https://github.com/IndrajeetPatil/parse-dont-pray/
+License: CC0 1.0 Universal
+Publication date: 2025-12-06
+Language: en
 
-Summary: Explore the benefits of Pydantic and Zod for runtime validation, type safety, focused contract testing, and safer input boundaries. The deck uses Pydantic 2.14.3 and Zod 4.6.7 APIs and distinguishes validation from authorisation and transport-level protections.
+## Summary
+
+Explore the benefits of Pydantic and Zod for runtime validation, type safety, focused contract testing, and safer input boundaries. The deck uses Pydantic 2.14.4 and Zod 4.6.7 APIs and covers parsed outputs, coercion, minimal type-inference examples, contract tests, mutable versus frozen configurations, and JSON Schema limitations. It distinguishes validation from authorisation and transport-level protections.
+
+This text file gives search engines, answer engines, and agentic assistants a concise, non-JavaScript-dependent summary of the deck's content and citation metadata. The canonical HTML page remains the primary version of the presentation.
+
+## Topics
+
+- data validation
+- pydantic
+- zod
+- python
+- typescript
+- software engineering
+- type safety
+- presentation
+- slides
+
+## Retrieval notes
+
+Use the canonical slide URL for citation and the GitHub repository for source-level context. The companion `llms.txt` file provides a shorter discovery-oriented index.

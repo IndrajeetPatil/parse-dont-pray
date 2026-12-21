@@ -2,8 +2,28 @@
 
 > A Quarto RevealJS presentation by Indrajeet Patil.
 
-Canonical slides: https://www.indrapatil.com/parse-dont-pray/
-Full agent summary: https://www.indrapatil.com/parse-dont-pray/llms-full.txt
-Source: https://github.com/IndrajeetPatil/parse-dont-pray/
+Explore the benefits of Pydantic and Zod for runtime validation, type safety, focused contract testing, and safer input boundaries. The deck uses Pydantic 2.14.4 and Zod 4.6.7 APIs and covers parsed outputs, coercion, minimal type-inference examples, contract tests, mutable versus frozen configurations, and JSON Schema limitations. It distinguishes validation from authorisation and transport-level protections.
 
-Topics include Pydantic 2.14.3 and Zod 4.6.7 validation APIs, type safety, contract testing, and safer input boundaries.
+## Primary URL
+
+- [Slides](https://www.indrapatil.com/parse-dont-pray/)
+
+## Source
+
+- [GitHub repository](https://github.com/IndrajeetPatil/parse-dont-pray/)
+
+## Topics
+
+- data validation
+- pydantic
+- zod
+- python
+- typescript
+- software engineering
+- type safety
+- presentation
+- slides
+
+## Machine-readable companion
+
+- [Full agent summary](https://www.indrapatil.com/parse-dont-pray/llms-full.txt)
