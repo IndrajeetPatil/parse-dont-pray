@@ -425,21 +425,10 @@ class User(BaseModel):
 **✅ Domain rule**
 
 ```python
-from pydantic import AfterValidator, BaseModel, EmailStr
-from typing import Annotated
-
-def must_be_acme(value: str) -> str:
-    if not value.endswith('@acme.com'):
-        raise ValueError('Must be @acme.com')
-    return value
-
-AcmeEmailStr = Annotated[
-    EmailStr,
-    AfterValidator(must_be_acme),
-]
-
 class User(BaseModel):
-    email: AcmeEmailStr
+    email: EmailStr = Field(
+        pattern=r"@acme\.com$"
+    )
 ```
 
 - Domain-specific
@@ -503,14 +492,9 @@ const UserSchema = z.object({
 **✅ Domain rule**
 
 ```typescript
-const acmeEmail = z.email()
-  .refine(
-    (email) => email.endsWith('@acme.com'),
-    { error: 'Must be @acme.com email' }
-  );
-
 const UserSchema = z.object({
-  email: acmeEmail,
+  email: z.email()
+    .endsWith("@acme.com"),
 });
 ```
 
@@ -533,7 +517,7 @@ Choose the constraints your domain needs; email format does not prove mailbox ow
 :::
 
 ::: {style="text-align: center; font-size: 0.55em; color: #666; margin-top: 10px;"}
-Sources: [Pydantic email types](https://docs.pydantic.dev/latest/api/networks/#pydantic.networks.EmailStr) · [Zod refinements](https://zod.dev/api#refinements)
+Sources: [Pydantic email types](https://docs.pydantic.dev/latest/api/networks/#pydantic.networks.EmailStr) · [Pydantic string constraints](https://docs.pydantic.dev/latest/concepts/fields/#string-constraints) · [Zod strings](https://zod.dev/api#strings)
 :::
 
 ::: {.notes}
@@ -709,7 +693,7 @@ import { z } from "zod";
 
 const EventSchema = z.object({
   eventId: z.string().regex(/^\d+$/)
-    .pipe(z.coerce.number()).pipe(z.int()),
+    .pipe(z.coerce.number().int()),
   timestamp: z.coerce.date(),
   isPublic: z.stringbool(),
   attendees: z.array(z.string()),
@@ -784,11 +768,11 @@ try:
         email="not-an-email", # Invalid format
     )
 except ValidationError as e:
-    issues = [
-        {"loc": err["loc"], "msg": err["msg"]}
-        for err in e.errors()
-    ]
-    print(issues)  # Two field errors
+    print(e.errors(
+        include_url=False,
+        include_input=False,
+        include_context=False,
+    ))  # Two errors: type, loc, msg
 ```
 
 :::
@@ -825,11 +809,11 @@ const result = SignupFormSchema.safeParse({
 });
 
 if (!result.success) {
-  console.log(z.treeifyError(result.error));
-  // Abbreviated: root properties
+  const errors = z.flattenError(result.error);
+  console.log(errors.fieldErrors);
   // {
-  //   "username": { "errors": ["Too small: ..."] },
-  //   "email": { "errors": ["Invalid email address"] }
+  //   username: ["Too small: ..."],
+  //   email: ["Invalid email address"]
   // }
 }
 ```
@@ -932,10 +916,12 @@ class ApiResponse(BaseModel):
 
 ```python
 def fetch_data_from_api() -> ApiResponse:
-    raw_response = requests.get(
+    response = httpx2.get(
         "https://api.example.com/data"
-    ).json()
-    return ApiResponse.model_validate(raw_response)
+    )
+    return ApiResponse.model_validate_json(
+        response.content
+    )
 
 def process_response(response: ApiResponse) -> None:
     if response.status == "success":
@@ -1087,12 +1073,11 @@ Validation is also part of the security boundary. It makes accepted input explic
 
 **Schema Definition**
 
-```{.python code-line-numbers="4"}
-from pydantic import BaseModel, ConfigDict
+```{.python code-line-numbers="3"}
+from pydantic import BaseModel, EmailStr
 
-class UserUpdate(BaseModel):
-    model_config = ConfigDict(extra='forbid')
-    email: str
+class UserUpdate(BaseModel, extra="forbid"):
+    email: EmailStr
 ```
 
 :::
@@ -1182,12 +1167,10 @@ Unexpected fields can be dangerous when a payload is applied directly to an inte
 **Schema Definition**
 
 ```python
-from pydantic import BaseModel, ConfigDict, PositiveFloat
+from pydantic import BaseModel, PositiveFloat
 from pydantic_extra_types.currency_code import Currency
 
-class PaymentRequest(BaseModel):
-    model_config = ConfigDict(strict=True)
-
+class PaymentRequest(BaseModel, strict=True):
     user_id: str
     amount: PositiveFloat
     currency: Currency
@@ -1521,10 +1504,11 @@ Schemas can support API documentation and standard descriptions such as OpenAPI 
 **Mutable**
 
 ```python
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field
 
-class MutableConfig(BaseModel):
-    model_config = ConfigDict(validate_assignment=True)
+class MutableConfig(
+    BaseModel, validate_assignment=True
+):
     max_retries: int = Field(ge=1, le=10)
 
 config = MutableConfig(max_retries=3)
@@ -1538,11 +1522,12 @@ config.max_retries = 5  # Accepted
 **Frozen**
 
 ```python
-class FrozenConfig(MutableConfig):
-    model_config = ConfigDict(frozen=True)
+class FrozenConfig(BaseModel, frozen=True):
+    max_retries: int = Field(ge=1, le=10)
 
 config = FrozenConfig(max_retries=3)
-config.max_retries = 5  # ValidationError
+config.max_retries = 5  # Type checker error
+# ValidationError at runtime
 ```
 
 :::
@@ -1605,7 +1590,7 @@ Sources: [Pydantic faux immutability](https://docs.pydantic.dev/latest/concepts/
 :::
 
 ::: {.notes}
-The two columns use the same field and constraints so that the difference is visible. The mutable Pydantic model accepts a change from three retries to five, and assignment validation checks the new value. Its frozen subclass rejects field reassignment. Zod's parsed object is mutable by default, and later mutations do not run its schema again. Adding readonly returns a frozen object and a readonly TypeScript type. Both forms of freezing protect the top level only; nested mutable collections need their own protection. Separately, Pydantic defaults require validate_default to be checked, and Zod's prefault parses a fallback where default returns it directly.
+The two columns use the same field and constraints so that the difference is visible. The mutable Pydantic model accepts a change from three retries to five, and assignment validation checks the new value. The frozen model rejects field reassignment, and passing frozen as a class argument lets type checkers flag it too. Zod's parsed object is mutable by default, and later mutations do not run its schema again. Adding readonly returns a frozen object and a readonly TypeScript type. Both forms of freezing protect the top level only; nested mutable collections need their own protection. Separately, Pydantic defaults require validate_default to be checked, and Zod's prefault parses a fallback where default returns it directly.
 :::
 
 # Summary
