@@ -128,8 +128,7 @@ Type systems differ in **when** they catch type errors.
 **Statically Typed** (e.g., Java, C++, Rust)
 :::
 
-- Types checked at **compile time**
-- Type errors caught before runtime
+- Types checked at **compile time**, before execution
 - Type inference can reduce declarations
 - Guarantees have language-specific limits
 
@@ -156,10 +155,8 @@ greet(42);  // Error at compile time
 **Dynamically Typed** (e.g., Python, JavaScript)
 :::
 
-- Types checked at **runtime**
-- Type errors appear during execution
+- Types checked at **runtime**, during execution
 - More flexible, less verbose
-- No compile-time type guarantees
 
 ::: {style="font-size: 1.1em;"}
 ```python
@@ -212,7 +209,6 @@ Ensuring data meets specific criteria before use.
 Manual checks scattered throughout code:
 
 - Type, range, and format checks written by hand
-- Logic spreads across codebase
 - Difficult to maintain and extend
 
 :::
@@ -299,7 +295,7 @@ TypeScript-first schema validation with type inference
 ::::
 
 ::: {.notes}
-Pydantic builds models around Python's type hints. Zod provides composable runtime schemas that can also inform TypeScript's static types. Both let a developer state an input contract explicitly instead of scattering checks throughout the program.
+Pydantic builds models around Python's type hints. Zod provides composable runtime schemas that can also inform TypeScript's static types. Both let a developer state an input contract explicitly.
 :::
 
 # Benefits of Data Validation Libraries
@@ -352,14 +348,12 @@ const UserProfileSchema = z.object({
   role: z.enum(["admin", "user", "guest"]),
   isActive: z.boolean().default(true),
 });
-
-type UserProfile = z.infer<typeof UserProfileSchema>;
 ```
 
 :::
 
 ::: {style="background-color: #e3f2fd; padding: 15px; border-radius: 10px; margin-top: 10px; text-align: center;"}
-Rules and type information stay synchronised; explain intent in human-facing docs.
+The schema shows what is accepted; explain why in human-facing docs.
 :::
 
 ::: {style="text-align: center; font-size: 0.55em; color: #666; margin-top: 10px;"}
@@ -367,7 +361,7 @@ Sources: [Pydantic fields](https://docs.pydantic.dev/latest/concepts/fields/) ·
 :::
 
 ::: {.notes}
-Nested conditions and repeated key checks can obscure the operation a function is meant to perform. A declarative model makes the expected fields and constraints easier to inspect, leaving the main operation less cluttered.
+Each field's type, bounds, and allowed values can be read directly from the declaration. The schema shows what the program accepts, while human-facing documentation can explain why those rules exist.
 :::
 
 ## Specific Types Over Generic {.smaller}
@@ -987,7 +981,7 @@ function processResponse(response: ApiResponse): void {
 :::
 
 ::: {style="background-color: #e3f2fd; padding: 15px; border-radius: 10px; margin-top: 15px; text-align: center;"}
-External data is validated before entering your type-safe code!
+Downstream functions can rely on the parsed type without rechecking it.
 :::
 
 ::: {style="text-align: center; font-size: 0.55em; color: #666; margin-top: 10px;"}
@@ -995,7 +989,7 @@ Sources: [Pydantic model validation](https://docs.pydantic.dev/latest/concepts/m
 :::
 
 ::: {.notes}
-Shared schemas and generated clients can connect contracts across a system. When a contract changes, the affected types and generated code must be updated too. That gives type checking a chance to reveal incompatibilities before the changed request reaches production.
+The fetch function parses the response once and returns a typed result. The processing function declares that type as its parameter, so it can use the status and data fields without checking their declared shape again. A type checker follows the same contract from the point of parsing through each function that uses the result.
 :::
 
 # Testing
@@ -1183,10 +1177,10 @@ class PaymentRequest(BaseModel, strict=True):
 **Type Confusion Prevention**
 
 ```python
-# 🚫 String instead of float blocked
+# 🚫 Numeric string blocked by strict mode
 PaymentRequest(
     user_id="USR-123",
-    amount="0.01 OR 1=1",  # Attack!
+    amount="10.00",  # Coerced by default
     currency="USD"
 )
 
@@ -1227,10 +1221,10 @@ const PaymentRequestSchema = z.object({
 **Type Confusion Prevention**
 
 ```typescript
-// 🚫 String instead of number blocked
+// 🚫 Numeric string blocked without coercion
 PaymentRequestSchema.parse({
   userId: "USR-123",
-  amount: "0.01 OR 1=1",  // Attack!
+  amount: "10.00",  // Not a number
   currency: "USD",
 });
 
@@ -1249,7 +1243,7 @@ PaymentRequestSchema.parse({
 :::
 
 ::: {style="background-color: #fff3e0; padding: 10px; border-radius: 10px; margin-top: 8px; text-align: center; font-size: 0.85em;"}
-Strict types and unknown-field rejection are separate settings. Pydantic's strict JSON mode still accepts some strings, such as dates.
+Use strict types where coercion would hide a mistake. Pydantic's strict JSON mode still accepts some strings, such as dates.
 :::
 
 ::: {style="text-align: center; font-size: 0.55em; color: #666; margin-top: 10px;"}
@@ -1257,7 +1251,7 @@ Sources: [Pydantic strict mode](https://docs.pydantic.dev/latest/concepts/strict
 :::
 
 ::: {.notes}
-Type confusion occurs when an operation receives a different kind of value from the one it expects. Boundary checks can catch that mismatch early. Strict types do not reject extra keys: configure that separately. Pydantic also distinguishes Python input from JSON input in strict mode. Parameterised queries and safe command APIs remain necessary.
+Type confusion occurs when an operation receives a different kind of value from the one it expects. Pydantic would normally convert the string ten point zero zero to a number, but strict mode rejects it. Zod's number schema rejects it unless coercion is requested. The list supplied as a user identifier is rejected in either mode. Strict types do not reject extra keys: configure that separately. Pydantic also distinguishes Python input from JSON input in strict mode. Parameterised queries and safe command APIs remain necessary.
 :::
 
 ## Size & Range Limits {.smaller}
@@ -1488,7 +1482,7 @@ Sources: [Pydantic JSON Schema](https://docs.pydantic.dev/latest/concepts/json_s
 :::
 
 ::: {.notes}
-Schemas can support API documentation and standard descriptions such as OpenAPI and JSON Schema. Those descriptions can then feed client generators and other tools. Keeping them connected to the implementation reduces the number of separate contracts to maintain. Review exported schemas because custom validators and transforms may not survive conversion. Frameworks connect JSON Schema to routes, OpenAPI, and interactive documentation.
+Schemas can support API documentation and standard descriptions such as OpenAPI and JSON Schema. Those descriptions can then feed client generators and other tools. When a contract changes, regenerating its clients lets type checking reveal incompatibilities before they reach production. Keeping them connected to the implementation reduces the number of separate contracts to maintain. Review exported schemas because custom validators and transforms may not survive conversion. Frameworks connect JSON Schema to routes, OpenAPI, and interactive documentation.
 :::
 
 ## Frozen Configs: Know the Limits {.smaller}
@@ -1609,7 +1603,7 @@ Data validation libraries like Pydantic and Zod transform how we build applicati
 
 ::: {style="background-color: #e8f5e9; padding: 20px; border-radius: 10px; margin: 15px 0;"}
 
-**Readability**: Executable contracts that keep rules and types synchronised
+**Readability**: Executable contracts that show accepted data in one place
 
 **Runtime Safety**: Catch errors at system boundaries before they propagate
 
