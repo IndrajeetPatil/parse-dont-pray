@@ -166,7 +166,7 @@ def greet(name: str) -> str:
 # Works with correct type
 greet("alice")  # "Hello, ALICE!"
 # Wrong type fails at runtime
-greet(42)       # Runtime error: 'int' object has no attribute 'upper'
+greet(42)       # AttributeError: no 'upper'
 ```
 :::
 
