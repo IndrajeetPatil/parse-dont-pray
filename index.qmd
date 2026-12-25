@@ -1469,11 +1469,11 @@ flowchart LR
     D --> CG["<b>Client Code<br/>Generation</b>"]
 
     style S fill:#242ef7,stroke:#242ef7,color:#ffffff
-    style V fill:#e3fff7,stroke:#555555,color:#000000
-    style T fill:#e3fff7,stroke:#555555,color:#000000
-    style D fill:#e4f3f7,stroke:#555555,color:#000000
-    style UI fill:#ffe3f4,stroke:#555555,color:#000000
-    style CG fill:#ffe3f4,stroke:#555555,color:#000000
+    style V fill:#e5e7ff,stroke:#555555,color:#000000
+    style T fill:#e5e7ff,stroke:#555555,color:#000000
+    style D fill:#e5e7ff,stroke:#555555,color:#000000
+    style UI fill:#f2f2f5,stroke:#555555,color:#000000
+    style CG fill:#f2f2f5,stroke:#555555,color:#000000
 ```
 
 :::

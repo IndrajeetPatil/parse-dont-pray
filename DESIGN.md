@@ -13,11 +13,9 @@ colors:
   text: "#000000"
   muted: "#555555"
   rule: "#cacaca"
-  tint-info: "#e4f3f7"
-  tint-good: "#e3fff7"
-  tint-caution: "#ffe9cf"
-  tint-risk: "#ffe0e0"
-  tint-goal: "#ffe3f4"
+  tint-blue: "#e5e7ff"
+  tint-pink: "#ffe3f8"
+  tint-grey: "#f2f2f5"
   code-highlight: "#fff9c0"
   code-string: "#a3127a"
   code-number: "#00665a"
@@ -80,19 +78,19 @@ components:
     backgroundColor: "{colors.bg-canvas}"
     textColor: "{colors.primary}"
   card-info:
-    backgroundColor: "{colors.tint-info}"
+    backgroundColor: "{colors.tint-grey}"
     rounded: "{rounded.sm}"
   card-good:
-    backgroundColor: "{colors.tint-good}"
+    backgroundColor: "{colors.tint-blue}"
     rounded: "{rounded.sm}"
   card-caution:
-    backgroundColor: "{colors.tint-caution}"
+    backgroundColor: "{colors.tint-grey}"
     rounded: "{rounded.sm}"
   card-risk:
-    backgroundColor: "{colors.tint-risk}"
+    backgroundColor: "{colors.tint-pink}"
     rounded: "{rounded.sm}"
   card-goal:
-    backgroundColor: "{colors.tint-goal}"
+    backgroundColor: "{colors.tint-blue}"
     rounded: "{rounded.sm}"
 ---
 
@@ -116,10 +114,13 @@ The format is Quarto RevealJS (`theme: simple`) on a 1280 × 720 canvas. `style.
 | `text` | `#000000` | Headings and body |
 | `muted` | `#555555` | Sources, inactive tabs, code comments, and diagram links |
 | `rule` | `#cacaca` | Hairlines around cards and code, and above sources |
-| `tint-*` | see front matter | Card backgrounds, chosen by meaning |
+| `tint-blue` | `#e5e7ff` | `card-good` (recommended approach) and `card-goal` (core thesis) |
+| `tint-pink` | `#ffe3f8` | `card-risk` (unvalidated input) |
+| `tint-grey` | `#f2f2f5` | `card-caution` (trade-offs) and `card-info` (context) |
 | `code-*` | see front matter | Strings, numbers, and highlighted lines in code |
 
-- **Tints carry meaning:** `risk` for unvalidated input, `caution` for trade-offs, `good` for the recommended approach, `info` for context, and `goal` for the core thesis. The card title always states the meaning in words too.
+- **Tints carry meaning:** the blue and pink tints are pale versions of `primary` and `accent`, and grey is the neutral between them, so side-by-side cards stay within the deck's palette. Blue marks what the deck recommends, pink a risk, and grey a trade-off or context. The card's text always states the meaning too.
+- **Diagrams** reuse the palette: a solid `primary` source node, blue for what it produces directly, and grey for what follows downstream.
 - **Library colours:** Pydantic pink and Zod blue appear only inside their logos.
 
 ## Typography
@@ -157,5 +158,6 @@ A listing that spans the slide uses 20px code. No visible text is smaller than 1
 - **Do** keep each slide inside the canvas, clear of the sources line, with no code that scrolls sideways.
 - **Do** shorten or reflow a long code line before shrinking its type.
 - **Don't** give cards or callouts coloured borders, shadows, or accent bars.
+- **Don't** add green, amber, or red card tints; use the three `tint-*` tokens.
 - **Don't** use pink text on white; it is unreadable there.
 - **Don't** put body content on blue or navy; those backgrounds belong to dividers.

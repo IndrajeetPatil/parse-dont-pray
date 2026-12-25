@@ -35,11 +35,9 @@
   --muted: #555;
   --rule: #cacaca;
   --paper: #fff;
-  --tint-info: #e4f3f7;
-  --tint-good: #e3fff7;
-  --tint-caution: #ffe9cf;
-  --tint-risk: #ffe0e0;
-  --tint-goal: #ffe3f4;
+  --tint-blue: #e5e7ff;
+  --tint-pink: #ffe3f8;
+  --tint-grey: #f2f2f5;
   --tint-highlight: #fff9c0;
   --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
   --serif: "Gelasio", Georgia, "Times New Roman", serif;
@@ -270,24 +268,17 @@
   margin-bottom: 0;
 }
 
-.reveal .card-info {
-  background: var(--tint-info);
-}
-
-.reveal .card-good {
-  background: var(--tint-good);
-}
-
-.reveal .card-caution {
-  background: var(--tint-caution);
+/* Blue marks what the deck recommends, pink a risk, and grey a trade-off or context. */
+.reveal :is(.card-good, .card-goal) {
+  background: var(--tint-blue);
 }
 
 .reveal .card-risk {
-  background: var(--tint-risk);
+  background: var(--tint-pink);
 }
 
-.reveal .card-goal {
-  background: var(--tint-goal);
+.reveal :is(.card-caution, .card-info) {
+  background: var(--tint-grey);
 }
 
 .reveal .card-title {
