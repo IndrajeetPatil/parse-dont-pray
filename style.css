@@ -1,157 +1,540 @@
-.footer > p {
-  font-size: 15px;
+/* Fonts are self-hosted so that slide layout is identical on every platform. */
+@font-face {
+  font-family: "Outfit";
+  src: url("media/fonts/outfit-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-/* Increase font size for code blocks inside callouts */
-.reveal .slides section div.callout pre.sourceCode {
-  font-size: 0.75em !important;
+@font-face {
+  font-family: "Gelasio";
+  src: url("media/fonts/gelasio-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
 }
 
-/* Styling for tables with code blocks */
-.smaller table {
-  font-size: 0.6em;
+@font-face {
+  font-family: "Gelasio";
+  src: url("media/fonts/gelasio-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
 }
 
-.smaller table code {
-  font-size: 0.9em;
-  line-height: 1.4;
-  display: block;
-  white-space: pre-wrap;
-  word-break: break-word;
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("media/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
 }
 
-.smaller table pre {
-  margin: 0;
-  padding: 6px;
-  background-color: transparent;
+:root {
+  --blue: #242ef7;
+  --navy: #0b2566;
+  --pink: #ffbef0;
+  --ink: #000;
+  --muted: #555;
+  --rule: #cacaca;
+  --paper: #fff;
+  --tint-info: #e4f3f7;
+  --tint-good: #e3fff7;
+  --tint-caution: #ffe9cf;
+  --tint-risk: #ffe0e0;
+  --tint-goal: #ffe3f4;
+  --tint-highlight: #fff9c0;
+  --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --serif: "Gelasio", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --gutter: 64px;
+  --radius: 6px;
+
+  --r-main-font: var(--serif);
+  --r-main-font-size: 36px;
+  --r-main-color: var(--ink);
+  --r-heading-font: var(--sans);
+  --r-heading-color: var(--ink);
+  --r-code-font: var(--mono);
+  --r-link-color: var(--blue);
+  --r-link-color-hover: var(--navy);
+  --r-block-margin: 12px;
+  --read-aloud-background: var(--blue);
+  --mermaid-font-family: var(--sans);
 }
 
-.smaller td {
-  vertical-align: top;
-  padding: 10px 8px;
+/* Slide canvas */
+.reveal .slides section.level2 {
+  box-sizing: border-box;
+  height: 720px;
+  padding: 26px var(--gutter) 0;
 }
 
-/* Improve code block rendering in tables */
-.smaller table .sourceCode {
-  background-color: #f8f9fa;
-  border-radius: 4px;
-  padding: 4px 6px;
-}
-
-/* Increase font size for code in callout blocks */
-.callout pre code {
-  font-size: 0.85em !important;
-  line-height: 1.4;
-}
-
-.callout .sourceCode {
-  font-size: 0.85em !important;
-}
-
-/* Override smaller font size for callout blocks in .smaller slides */
-.smaller .callout pre code {
-  font-size: 0.9em !important;
-  line-height: 1.5;
-}
-
-.smaller .callout .sourceCode {
-  font-size: 0.9em !important;
-}
-
-/* Increase font size for tables in callout blocks */
-.callout table {
-  font-size: 1.05em !important;
-}
-
-.smaller .callout table {
-  font-size: 1em !important;
-}
-
-/* Colorblind-friendly callout colors */
-.callout-tip {
-  border-left-color: #7570b3ff !important; /* Purple (good/correct) */
-  background-color: rgba(
-    117,
-    112,
-    179,
-    0.15
-  ) !important; /* Light purple background */
-}
-
-.callout-tip .callout-header,
-.callout-tip .callout-title,
-.callout-tip .callout-body {
-  background-color: rgba(117, 112, 179, 0.15) !important;
-}
-
-.callout-tip .callout-icon {
-  color: #7570b3ff !important;
-}
-
-.callout-caution {
-  border-left-color: #e6ab02ff !important; /* Gold/Yellow (warning/caution) */
-  background-color: rgba(
-    230,
-    171,
-    2,
-    0.15
-  ) !important; /* Light gold background */
-}
-
-.callout-caution .callout-header,
-.callout-caution .callout-title,
-.callout-caution .callout-body {
-  background-color: rgba(230, 171, 2, 0.15) !important;
-}
-
-.callout-caution .callout-icon {
-  color: #e6ab02ff !important;
-}
-
-/* Name the graphic title slide for screen readers without duplicating its layout. */
-.visually-hidden {
+/* The masthead bar of a content slide. */
+.reveal .slides section.level2::after {
+  content: "";
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+  inset: 0 var(--gutter) auto;
+  height: 6px;
+  background: var(--blue);
 }
 
-/* Emphasize selected code lines without fading surrounding text below WCAG contrast. */
-.reveal
-  .slides
-  div.sourceCode
-  pre
-  code.has-line-highlights
-  > span:not(.highlight-line) {
+.reveal .slides section.level2 > h2 {
+  margin: 0 0 14px;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+/* Eyebrows name the chapter a slide belongs to; the slide menu already
+   exposes that structure, so assistive technology skips the generated text. */
+.reveal .slides section.level2[data-eyebrow]::before {
+  content: attr(data-eyebrow);
+  content: attr(data-eyebrow) / "";
+  display: block;
+  margin-bottom: 4px;
+}
+
+.reveal .slides section.level2[data-eyebrow]::before,
+.reveal .column > p:first-child > strong:only-child {
+  color: var(--blue);
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reveal .slides section ul,
+.reveal .slides section ol {
+  display: block;
+  margin: 8px 0 8px 1.1em;
+}
+
+.reveal .slides section li {
+  padding-left: 0.2em;
+}
+
+.reveal .slides section li::marker {
+  color: var(--blue);
+}
+
+.reveal .slides section a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.reveal .slides section a:hover {
+  color: var(--blue);
+}
+
+.reveal a:focus-visible,
+.reveal button:focus-visible,
+.reveal [tabindex]:not(section):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Columns */
+.reveal .slides div.columns {
+  display: flex;
+  gap: 24px;
+}
+
+.reveal .slides div.column {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.reveal .slides .columns > .column > :not(ul, ol) {
+  margin-inline: 0;
+}
+
+/* Cover: a lead story, with the headline on the left and the picture on the right. */
+.reveal .slides section.cover {
+  padding-top: 126px;
+}
+
+.reveal .slides section.cover > h2 {
+  width: 500px;
+  margin-top: 14px;
+  font-size: 76px;
+  line-height: 1;
+}
+
+.reveal .cover .dek {
+  display: block;
+  margin-top: 24px;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.reveal .cover .byline {
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.reveal .slides section.cover .cover-image {
+  position: absolute;
+  top: 126px;
+  right: var(--gutter);
+  width: 610px;
+  height: auto;
+  margin: 0;
+}
+
+/* Chapter dividers: blue opens a part, navy opens a chapter within it. */
+.reveal .slides section.title-slide {
+  box-sizing: border-box;
+  min-height: 420px;
+  padding: 110px var(--gutter) 0 500px;
+  color: var(--paper);
+  text-align: left;
+}
+
+.reveal .slides section.title-slide::before {
+  content: attr(data-glyph);
+  content: attr(data-glyph) / "";
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  width: 380px;
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 300px;
+  font-weight: 800;
+  line-height: 420px;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.reveal .slides section.title-slide[data-background-color="#0b2566"]::before {
+  color: var(--blue);
+}
+
+.reveal .slides section.title-slide h1 {
+  margin: 0 0 18px;
+  color: var(--pink);
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.reveal .slides section.title-slide p {
+  font-size: 32px;
+}
+
+.reveal .slides section.title-slide em {
+  font-style: normal;
+}
+
+.reveal .slides section.title-slide .closing {
+  margin-top: 40px;
+}
+
+.reveal .slides section.title-slide .closing p {
+  font-size: 24px;
+}
+
+.reveal .slides section.title-slide a,
+.reveal .slides section.title-slide a:hover {
+  color: var(--pink);
+  text-decoration-color: currentColor;
+}
+
+.reveal .slides section.title-slide a:focus-visible {
+  outline-color: var(--pink);
+}
+
+/* Cards */
+.reveal .card {
+  box-sizing: border-box;
+  margin: 16px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-size: 0.92em;
+}
+
+.reveal .columns .card {
+  height: 100%;
+  margin-block: 0;
+}
+
+.reveal .card > :first-child,
+.reveal .card > :first-child > p {
+  margin-top: 0;
+}
+
+.reveal .card > :last-child,
+.reveal .card > :last-child > p {
+  margin-bottom: 0;
+}
+
+.reveal .card-info {
+  background: var(--tint-info);
+}
+
+.reveal .card-good {
+  background: var(--tint-good);
+}
+
+.reveal .card-caution {
+  background: var(--tint-caution);
+}
+
+.reveal .card-risk {
+  background: var(--tint-risk);
+}
+
+.reveal .card-goal {
+  background: var(--tint-goal);
+}
+
+.reveal .card-title {
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.reveal .dense .card {
+  font-size: 21px;
+}
+
+.reveal .library {
+  padding: 32px;
+  text-align: center;
+}
+
+.reveal .library-logo img {
+  height: 130px;
+  margin: 0;
+}
+
+/* Takeaways are set as pull quotes. */
+.reveal .takeaway {
+  margin-top: 14px;
+  color: var(--blue);
+  font-family: var(--sans);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.reveal .takeaway p {
+  margin: 0;
+  line-height: inherit;
+}
+
+.reveal .takeaway code {
+  color: inherit;
+  font-weight: 700;
+}
+
+.reveal .summary-list strong {
+  font-family: var(--sans);
+}
+
+.reveal .summary-list p {
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.reveal .footnote,
+.reveal .footnote code {
+  font-size: 17px;
+}
+
+/* Sources sit on a fixed line at the foot of the slide. */
+.reveal .sources {
+  position: absolute;
+  inset: auto var(--gutter) 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 16px;
+}
+
+.reveal .sources p {
+  margin: 0;
+}
+
+/* Code */
+.reveal code,
+.reveal pre,
+.reveal pre.sourceCode code {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+}
+
+.reveal :not(pre) > code {
+  color: var(--navy);
+  font-size: 0.85em;
+}
+
+.reveal div.sourceCode {
+  margin: 10px 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.reveal .slides pre.sourceCode {
+  font-size: 16.2px;
+  line-height: 1.34;
+}
+
+/* A listing that spans the slide has room for larger type. */
+.reveal .slides .tab-content > div > .code-copy-outer-scaffold pre.sourceCode {
+  font-size: 20px;
+}
+
+.reveal .slides .three-up .card pre.sourceCode {
+  font-size: 15.2px;
+}
+
+.reveal pre.sourceCode code {
+  padding: 10px;
+}
+
+.reveal pre.sourceCode code,
+.reveal pre.sourceCode code > span,
+.reveal pre.sourceCode code span:is(.op, .ot, .va, .bu, .ex, .fu, .at) {
+  color: var(--ink);
+}
+
+.reveal pre.sourceCode code span:is(.kw, .cf, .im) {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.reveal pre.sourceCode code span:is(.st, .ch, .vs, .ss, .sc) {
+  color: #a3127a;
+}
+
+.reveal pre.sourceCode code span:is(.dv, .fl, .bn, .cn, .dt) {
+  color: #00665a;
+}
+
+.reveal pre.sourceCode code span:is(.co, .cv, .do, .an) {
+  color: var(--muted);
+}
+
+/* Emphasise selected lines without fading the surrounding text below WCAG contrast. */
+.reveal .slides div.sourceCode pre code.has-line-highlights > span:not(.highlight-line) {
   opacity: 1;
 }
 
-.reveal
-  .slides
-  div.sourceCode
-  pre
-  code.has-line-highlights
-  > span.highlight-line {
-  background-color: #fff8e1;
+.reveal .slides div.sourceCode pre code.has-line-highlights > span.highlight-line {
+  background-color: var(--tint-highlight);
 }
 
-/* Keep diagram relationships above 3:1 contrast against the white canvas. */
+/* Language tabs */
+.reveal .panel-tabset [role="tablist"] {
+  display: flex;
+  gap: 28px;
+  margin: 0 0 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.reveal .panel-tabset [role="tablist"] li {
+  padding: 0;
+}
+
+.reveal .slides .panel-tabset [role="tab"],
+.reveal .slides .panel-tabset [role="tab"]:hover:not([aria-selected="true"]) {
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.reveal .slides .panel-tabset [role="tab"]:hover:not([aria-selected="true"]) {
+  color: var(--blue);
+}
+
+.reveal .slides .panel-tabset [role="tab"][aria-selected="true"] {
+  border-bottom-color: var(--blue);
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* Diagram relationships stay above 3:1 contrast against the white canvas. */
 .reveal .slides svg .flowchart-link {
-  stroke: #666 !important;
+  stroke: var(--muted) !important;
 }
 
 .reveal .slides svg .arrowMarkerPath {
-  fill: #666 !important;
-  stroke: #666 !important;
+  fill: var(--muted) !important;
+  stroke: var(--muted) !important;
 }
 
 /* Leave room for the schema-export caveat and sources below the diagram. */
 .reveal .schema-flow svg {
   width: 100%;
-  height: 330px;
+  height: 380px;
+}
+
+/* Deck controls */
+.reveal .slide-number {
+  font-family: var(--mono);
+}
+
+.reveal .progress {
+  color: var(--blue);
+}
+
+.reveal.has-dark-background .progress {
+  color: var(--pink);
+}
+
+.reveal.has-dark-background .slide-menu-button {
+  filter: brightness(0) invert(1);
+}
+
+/* Forced colours drop backgrounds, so state and structure fall back to system colours. */
+@media (forced-colors: active) {
+  .reveal .slides section.level2::after {
+    background: CanvasText;
+  }
+
+  .reveal .slides .panel-tabset [role="tab"],
+  .reveal .slides .panel-tabset [role="tab"]:hover:not([aria-selected="true"]) {
+    border-bottom-color: Canvas;
+  }
+
+  .reveal .slides .panel-tabset [role="tab"][aria-selected="true"] {
+    border-bottom-color: Highlight;
+  }
+}
+
+/* Reveal's PDF export resets slide padding, which holds the gutters and glyph column. */
+html.reveal-print .reveal .slides section.level2 {
+  padding: 26px var(--gutter) 0 !important;
+}
+
+html.reveal-print .reveal .slides section.cover {
+  padding-top: 126px !important;
+}
+
+html.reveal-print .reveal .slides section.title-slide {
+  padding: 110px var(--gutter) 0 500px !important;
 }

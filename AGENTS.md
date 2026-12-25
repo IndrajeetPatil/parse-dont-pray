@@ -12,9 +12,14 @@ every change.
 - **Design specification.** The visual design follows [DESIGN.md](DESIGN.md);
   respect it when creating or modifying slides, components,
   styling, colours, and typography. Keep the theme `simple` and the format
-  `revealjs`; restyle through `style.css`. Inline `style` backgrounds on fenced
-  divs reuse colours already defined in `DESIGN.md` and `index.qmd`; do not
-  invent new ones. New widgets follow the naming patterns already in `style.css`.
+  `revealjs`; restyle through `style.css`. Style fenced
+  divs with the classes in `style.css` (`.card-*`, `.takeaway`, `.sources`)
+  rather than inline `style`, and use only the colours defined in `DESIGN.md`.
+  New widgets follow the naming patterns already in `style.css`.
+
+- **No overflow.** Every slide, in every language tab and with all fragments
+  shown, fits the 1280 × 720 canvas: content stays clear of the sources line,
+  and code never scrolls sideways. Check the PDF export (`?print-pdf`) too.
 - **Sources.** Cite substantive technical claims at the bottom of the relevant
   slide in a small-font centred div. Agenda slides such as "What You'll Learn"
   do not need generic library citations. Consult current documentation and

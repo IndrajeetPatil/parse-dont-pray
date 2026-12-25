@@ -22,11 +22,11 @@ just preview
 
 ## Acknowledgements
 
-Inspired by Alexis King's essay *Parse, don't validate*. The visual design pairs [Pydantic](https://docs.pydantic.dev/) and [Zod](https://zod.dev/) branding (see [DESIGN.md](DESIGN.md)); both logos remain the property of their respective owners.
+Inspired by Alexis King's essay *Parse, don't validate*. The visual design follows the editorial style of [Rest of World](https://restofworld.org/) (see [DESIGN.md](DESIGN.md)). The [Pydantic](https://docs.pydantic.dev/) and [Zod](https://zod.dev/) logos remain the property of their respective owners.
 
 ## Licence
 
-Repository-authored material is released under the [CC0 1.0 Universal](LICENSE) licence. Third-party logos keep their own terms.
+Repository-authored material is released under the [CC0 1.0 Universal](LICENSE) licence. Third-party logos keep their own terms, and the bundled fonts are licensed under the SIL Open Font License (see `media/fonts/`).
 
 ## Feedback
 
