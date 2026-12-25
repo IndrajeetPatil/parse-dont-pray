@@ -2,73 +2,98 @@
 version: alpha
 name: Parse, Don't Pray
 description: >-
-  Type-safe data validation presentation design: clean white canvas, dual
-  Pydantic pink and Zod blue branding, semantic pastel cards, and
-  colorblind-friendly callouts.
+  Editorial presentation design modelled on Rest of World: white canvas,
+  electric blue accents, bold geometric headlines, serif body text, monospace
+  labels, and full-bleed blue and navy chapter dividers.
 colors:
-  primary: "#e92063"
-  secondary: "#3e67b1"
+  primary: "#242ef7"
+  secondary: "#0b2566"
+  accent: "#ffbef0"
   bg-canvas: "#ffffff"
-  text: "#222222"
-  muted: "#666666"
-  pydantic: "#e92063"
-  zod: "#3e67b1"
-  callout-tip: "#7570b3"
-  callout-caution: "#e6ab02"
-  card-blue: "#e3f2fd"
-  card-green: "#e8f5e9"
-  card-orange: "#fff3e0"
-  card-red: "#ffebee"
-  card-yellow: "#fffbc1"
-  table-code-bg: "#f8f9fa"
-  code-highlight: "#fff8e1"
+  text: "#000000"
+  muted: "#555555"
+  rule: "#cacaca"
+  tint-info: "#e4f3f7"
+  tint-good: "#e3fff7"
+  tint-caution: "#ffe9cf"
+  tint-risk: "#ffe0e0"
+  tint-goal: "#ffe3f4"
+  code-highlight: "#fff9c0"
+  code-string: "#a3127a"
+  code-number: "#00665a"
 typography:
-  display:
-    fontFamily: News Cycle, Impact, sans-serif
-    fontSize: 1.3em
+  cover:
+    fontFamily: Outfit, Avenir Next, Segoe UI, sans-serif
+    fontSize: 76px
     fontWeight: 700
+    lineHeight: 1
+  divider:
+    fontFamily: Outfit, Avenir Next, Segoe UI, sans-serif
+    fontSize: 68px
+    fontWeight: 700
+    lineHeight: 1.05
   heading:
-    fontFamily: News Cycle, Impact, sans-serif
-    fontSize: 1.1em
+    fontFamily: Outfit, Avenir Next, Segoe UI, sans-serif
+    fontSize: 42px
     fontWeight: 700
+    lineHeight: 1.1
+  takeaway:
+    fontFamily: Outfit, Avenir Next, Segoe UI, sans-serif
+    fontSize: 23px
+    fontWeight: 700
+    lineHeight: 1.2
   body:
-    fontFamily: News Cycle, sans-serif
-    fontSize: 32px
+    fontFamily: Gelasio, Georgia, Times New Roman, serif
+    fontSize: 25px
     fontWeight: 400
-  mono:
-    fontFamily: monospace
+    lineHeight: 1.3
+  label:
+    fontFamily: JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace
+    fontSize: 16px
+    fontWeight: 500
+    letterSpacing: 0.08em
+  code:
+    fontFamily: JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace
+    fontSize: 16.2px
+    fontWeight: 400
+    lineHeight: 1.34
+  sources:
+    fontFamily: Outfit, Avenir Next, Segoe UI, sans-serif
+    fontSize: 16px
+    fontWeight: 400
 rounded:
-  sm: 4px
-  md: 10px
-  lg: 15px
-  pill: 25px
+  sm: 6px
+spacing:
+  gutter: 64px
+  column-gap: 24px
 components:
   page:
     backgroundColor: "{colors.bg-canvas}"
     textColor: "{colors.text}"
-  card-pydantic:
+  divider-part:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.accent}"
+  divider-chapter:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.accent}"
+  takeaway:
     backgroundColor: "{colors.bg-canvas}"
-    borderColor: "{colors.pydantic}"
-    rounded: "{rounded.lg}"
-  card-zod:
-    backgroundColor: "{colors.bg-canvas}"
-    borderColor: "{colors.zod}"
-    rounded: "{rounded.lg}"
-  card-goal:
-    backgroundColor: "{colors.card-yellow}"
-    rounded: "{rounded.pill}"
+    textColor: "{colors.primary}"
   card-info:
-    backgroundColor: "{colors.card-blue}"
-    rounded: "{rounded.md}"
-  card-success:
-    backgroundColor: "{colors.card-green}"
-    rounded: "{rounded.md}"
-  card-warning:
-    backgroundColor: "{colors.card-orange}"
-    rounded: "{rounded.md}"
-  card-error:
-    backgroundColor: "{colors.card-red}"
-    rounded: "{rounded.md}"
+    backgroundColor: "{colors.tint-info}"
+    rounded: "{rounded.sm}"
+  card-good:
+    backgroundColor: "{colors.tint-good}"
+    rounded: "{rounded.sm}"
+  card-caution:
+    backgroundColor: "{colors.tint-caution}"
+    rounded: "{rounded.sm}"
+  card-risk:
+    backgroundColor: "{colors.tint-risk}"
+    rounded: "{rounded.sm}"
+  card-goal:
+    backgroundColor: "{colors.tint-goal}"
+    rounded: "{rounded.sm}"
 ---
 
 # DESIGN.md
@@ -77,45 +102,60 @@ The visual design specification of the Parse, Don't Pray presentation deck.
 
 ## Overview
 
-The visual design is built around the dual themes of Python's Pydantic and TypeScript's Zod data validation ecosystems on a crisp, light presentation canvas. It pairs the high-contrast RevealJS `simple` theme with distinctive brand accents (Pydantic pink `#e92063` and Zod blue `#3e67b1`), semantic pastel card containers, and ColorBrewer-inspired colorblind-friendly callouts.
+The deck borrows the editorial language of [Rest of World](https://restofworld.org/): a white page under a thick blue bar, bold geometric headlines, serif reading text, small monospace labels, thin grey rules, and saturated full-bleed panels. It borrows the style only, never the publication's name, wordmark, or images.
 
-The presentation format is Quarto RevealJS (`theme: simple`). Custom styles are defined in `style.css` and mirrored in the front matter above.
+The format is Quarto RevealJS (`theme: simple`) on a 1280 × 720 canvas. `style.css` implements the tokens in the front matter as custom properties.
 
 ## Colours
 
-- **Canvas & Typography:**
-  - `bg-canvas` (`#ffffff`): Clean white canvas background across all slides.
-  - `text` (`#222222`): High-contrast dark charcoal text.
-  - `muted` (`#666666`): Secondary metadata, slide footers, and diagram connector links.
-- **Library Accents:**
-  - `pydantic` (`#e92063`): Signature pink accent used for Pydantic headers, comparison cards, and Python validation highlights.
-  - `zod` (`#3e67b1`): Signature blue accent used for Zod headers, comparison cards, and TypeScript validation highlights.
-- **Semantic Pastel Cards:**
-  - `card-yellow` (`#fffbc1`): High-priority goal statements and core thesis highlights.
-  - `card-blue` (`#e3f2fd`): Informational context, stack assumptions, and type-system takeaways.
-  - `card-green` (`#e8f5e9`): Parsing wins, validation benefits, and robust runtime patterns.
-  - `card-orange` (`#fff3e0`): Runtime friction, caveats, and boundary migration hazards.
-  - `card-red` (`#ffebee`): Unvalidated risks, silent type coercion bugs, and security pitfalls.
-- **Callout Palette:**
-  - `callout-tip` (`#7570b3`): Purple left border and 15% opacity tinted background for tips and recommended patterns.
-  - `callout-caution` (`#e6ab02`): Gold left border and 15% opacity tinted background for caveats and warnings.
+| Token | Value | Use |
+| --- | --- | --- |
+| `primary` | `#242ef7` | Masthead bar, column labels, takeaways, active tab, link underlines, code keywords, and part dividers |
+| `secondary` | `#0b2566` | Chapter dividers and inline code |
+| `accent` | `#ffbef0` | Titles, links, and progress on blue and navy only |
+| `text` | `#000000` | Headings and body |
+| `muted` | `#555555` | Sources, inactive tabs, code comments, and diagram links |
+| `rule` | `#cacaca` | Hairlines around cards and code, and above sources |
+| `tint-*` | see front matter | Card backgrounds, chosen by meaning |
+| `code-*` | see front matter | Strings, numbers, and highlighted lines in code |
+
+- **Tints carry meaning:** `risk` for unvalidated input, `caution` for trade-offs, `good` for the recommended approach, `info` for context, and `goal` for the core thesis. The card title always states the meaning in words too.
+- **Library colours:** Pydantic pink and Zod blue appear only inside their logos.
 
 ## Typography
 
-- **Headings & Body:** Default RevealJS `simple` theme sans-serif typography (`News Cycle`, `Impact`, sans-serif).
-- **Code:** Monospace stack for Python and TypeScript schemas, validation rules, and JSON payloads.
-- **Comparison Tables:** Nested code blocks in `.smaller` slides render with a light background (`#f8f9fa`), 4px rounded corners, and word wrapping.
-- **Line Highlights:** Selected code lines highlight with `#fff8e1` while maintaining full opacity on surrounding code.
+- **Outfit** (bold) sets headlines, card titles, takeaways, and diagram labels.
+- **Gelasio** sets body text and subtitles. It has the same metrics as Georgia.
+- **JetBrains Mono** sets code, column labels, and tabs, with ligatures off so that operators read literally.
+
+The fonts are self-hosted in `media/fonts/` under the SIL Open Font License, so line breaks and slide fit are the same on every platform.
+
+A listing that spans the slide uses 20px code. No visible text is smaller than 15px on the canvas.
 
 ## Layout & Components
 
-- **Library Comparison Cards:** Fenced divs styled with a white background, 2px solid border (`#e92063` for Pydantic or `#3e67b1` for Zod), 15px border radius, and a subtle card shadow (`0 4px 6px rgba(0,0,0,0.1)`).
-- **Goal Cards:** Centred pill-shaped containers with `#fffbc1` background and 25px border radius.
-- **Callouts:** Full-width Quarto callout blocks customized with ColorBrewer-derived purple and gold tints.
+- **Content slide:** 64px gutters, a 6px blue bar at the top, and a left-aligned headline directly below it, with no eyebrow text.
+- **Cover:** the headline and byline on the left, with the picture on the right, like a lead story.
+- **Dividers:** a pink title beside one oversized glyph from code or type (`data-glyph`). Blue opens a part and navy opens a chapter within *Benefits of Data Validation Libraries*. The glyph uses the other blue.
+- **Cards** (`.card .card-*`): a pale tint, a neutral hairline border, and a 6px radius.
+- **Takeaways** (`.takeaway`): bold blue text without a box, like a pull quote.
+- **Summary list** (`.summary-list`): entries separated by hairlines.
+- **Tabs:** monospace labels; the active one is blue, bold, and underlined.
+- **Sources** (`.sources`): fixed to the foot of the slide under a hairline.
+
+## Accessibility
+
+- Text contrast is at least 4.5:1, and controls and diagram links at least 3:1, on every background they appear on.
+- Colour never carries meaning alone.
+- Divider glyphs are generated content with empty alternative text, so screen readers skip them.
+- Keyboard focus shows a 3px outline, blue on white and pink on dividers.
+- Forced-colours mode keeps the active tab and the masthead bar visible.
 
 ## Do's and Don'ts
 
-- **Do** retain `theme: simple` in `index.qmd` front matter.
-- **Do** use `#e92063` for Pydantic elements and `#3e67b1` for Zod elements to preserve brand recognition.
-- **Do** reuse the established semantic pastel colours for card containers.
-- **Don't** introduce dark canvas backgrounds or high-saturation backgrounds that reduce text readability.
+- **Do** retain `theme: simple` in the `index.qmd` front matter.
+- **Do** keep each slide inside the canvas, clear of the sources line, with no code that scrolls sideways.
+- **Do** shorten or reflow a long code line before shrinking its type.
+- **Don't** give cards or callouts coloured borders, shadows, or accent bars.
+- **Don't** use pink text on white; it is unreadable there.
+- **Don't** put body content on blue or navy; those backgrounds belong to dividers.
