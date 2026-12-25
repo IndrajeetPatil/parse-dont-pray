@@ -4,7 +4,7 @@ name: Parse, Don't Pray
 description: >-
   Editorial presentation design modelled on Rest of World: white canvas,
   electric blue accents, bold geometric headlines, serif body text, monospace
-  eyebrows, and full-bleed blue and navy chapter dividers.
+  labels, and full-bleed blue and navy chapter dividers.
 colors:
   primary: "#242ef7"
   secondary: "#0b2566"
@@ -47,7 +47,7 @@ typography:
     fontSize: 25px
     fontWeight: 400
     lineHeight: 1.3
-  eyebrow:
+  label:
     fontFamily: JetBrains Mono, SFMono-Regular, Menlo, Consolas, monospace
     fontSize: 16px
     fontWeight: 500
@@ -110,7 +110,7 @@ The format is Quarto RevealJS (`theme: simple`) on a 1280 × 720 canvas. `style.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `primary` | `#242ef7` | Masthead bar, eyebrows, takeaways, active tab, link underlines, code keywords, and part dividers |
+| `primary` | `#242ef7` | Masthead bar, column labels, takeaways, active tab, link underlines, code keywords, and part dividers |
 | `secondary` | `#0b2566` | Chapter dividers and inline code |
 | `accent` | `#ffbef0` | Titles, links, and progress on blue and navy only |
 | `text` | `#000000` | Headings and body |
@@ -126,7 +126,7 @@ The format is Quarto RevealJS (`theme: simple`) on a 1280 × 720 canvas. `style.
 
 - **Outfit** (bold) sets headlines, card titles, takeaways, and diagram labels.
 - **Gelasio** sets body text and subtitles. It has the same metrics as Georgia.
-- **JetBrains Mono** sets code, eyebrows, column labels, and tabs, with ligatures off so that operators read literally.
+- **JetBrains Mono** sets code, column labels, and tabs, with ligatures off so that operators read literally.
 
 The fonts are self-hosted in `media/fonts/` under the SIL Open Font License, so line breaks and slide fit are the same on every platform.
 
@@ -134,7 +134,7 @@ A listing that spans the slide uses 20px code. No visible text is smaller than 1
 
 ## Layout & Components
 
-- **Content slide:** 64px gutters, a 6px blue bar at the top, an eyebrow naming the chapter (`data-eyebrow`), and a left-aligned headline.
+- **Content slide:** 64px gutters, a 6px blue bar at the top, and a left-aligned headline directly below it, with no eyebrow text.
 - **Cover:** the headline and byline on the left, with the picture on the right, like a lead story.
 - **Dividers:** a pink title beside one oversized glyph from code or type (`data-glyph`). Blue opens a part and navy opens a chapter within *Benefits of Data Validation Libraries*. The glyph uses the other blue.
 - **Cards** (`.card .card-*`): a pale tint, a neutral hairline border, and a 6px radius.
@@ -147,7 +147,7 @@ A listing that spans the slide uses 20px code. No visible text is smaller than 1
 
 - Text contrast is at least 4.5:1, and controls and diagram links at least 3:1, on every background they appear on.
 - Colour never carries meaning alone.
-- Eyebrows and glyphs are generated content with empty alternative text, so screen readers skip them.
+- Divider glyphs are generated content with empty alternative text, so screen readers skip them.
 - Keyboard focus shows a 3px outline, blue on white and pink on dividers.
 - Forced-colours mode keeps the active tab and the masthead bar visible.
 

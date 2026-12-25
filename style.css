@@ -64,7 +64,7 @@
 .reveal .slides section.level2 {
   box-sizing: border-box;
   height: 720px;
-  padding: 26px var(--gutter) 0;
+  padding: 30px var(--gutter) 0;
 }
 
 /* The masthead bar of a content slide. */
@@ -85,16 +85,7 @@
   text-wrap: balance;
 }
 
-/* Eyebrows name the chapter a slide belongs to; the slide menu already
-   exposes that structure, so assistive technology skips the generated text. */
-.reveal .slides section.level2[data-eyebrow]::before {
-  content: attr(data-eyebrow);
-  content: attr(data-eyebrow) / "";
-  display: block;
-  margin-bottom: 4px;
-}
-
-.reveal .slides section.level2[data-eyebrow]::before,
+/* Column labels */
 .reveal .column > p:first-child > strong:only-child {
   color: var(--blue);
   font-family: var(--mono);
@@ -160,7 +151,6 @@
 
 .reveal .slides section.cover > h2 {
   width: 500px;
-  margin-top: 14px;
   font-size: 76px;
   line-height: 1;
 }
@@ -528,7 +518,7 @@
 
 /* Reveal's PDF export resets slide padding, which holds the gutters and glyph column. */
 html.reveal-print .reveal .slides section.level2 {
-  padding: 26px var(--gutter) 0 !important;
+  padding: 30px var(--gutter) 0 !important;
 }
 
 html.reveal-print .reveal .slides section.cover {
