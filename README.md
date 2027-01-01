@@ -22,7 +22,7 @@ just preview
 
 ## Acknowledgements
 
-Inspired by Alexis King's essay *Parse, don't validate*. The visual design follows the editorial style of [Rest of World](https://restofworld.org/) (see [DESIGN.md](DESIGN.md)). The [Pydantic](https://docs.pydantic.dev/) and [Zod](https://zod.dev/) logos remain the property of their respective owners.
+Inspired by Alexis King's essay *Parse, don't validate*. The visual design follows the editorial style of [Rest of World](https://restofworld.org/) (see [DESIGN.md](DESIGN.md)). The [Pydantic](https://pydantic.dev/docs/) and [Zod](https://zod.dev/) logos remain the property of their respective owners.
 
 ## Licence
 

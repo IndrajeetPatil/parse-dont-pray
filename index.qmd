@@ -228,7 +228,7 @@ Schemas validate and parse inputs into typed outputs:
 ::::
 
 ::: {.sources}
-Sources: [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/) · [Zod parsing](https://zod.dev/basics)
+Sources: [Pydantic models](https://pydantic.dev/docs/validation/latest/concepts/models/) · [Zod parsing](https://zod.dev/basics)
 :::
 
 ::: {.notes}
@@ -254,7 +254,7 @@ Pydantic (Python)
 Runtime data validation using Python type annotations
 
 ::: {.library-link}
-[docs.pydantic.dev](https://docs.pydantic.dev/latest/)
+[pydantic.dev/docs](https://pydantic.dev/docs/validation/latest/get-started/)
 :::
 
 :::
@@ -348,7 +348,7 @@ The schema shows what is accepted; explain why in human-facing docs.
 :::
 
 ::: {.sources}
-Sources: [Pydantic fields](https://docs.pydantic.dev/latest/concepts/fields/) · [Zod schemas](https://zod.dev/api)
+Sources: [Pydantic fields](https://pydantic.dev/docs/validation/latest/concepts/fields/) · [Zod schemas](https://zod.dev/api)
 :::
 
 ::: {.notes}
@@ -510,7 +510,7 @@ Choose the constraints your domain needs; email format does not prove mailbox ow
 :::
 
 ::: {.sources}
-Sources: [Pydantic email types](https://docs.pydantic.dev/latest/api/networks/#pydantic.networks.EmailStr) · [Pydantic string constraints](https://docs.pydantic.dev/latest/concepts/fields/#string-constraints) · [Zod strings](https://zod.dev/api#strings)
+Sources: [Pydantic email types](https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.EmailStr) · [Pydantic string constraints](https://pydantic.dev/docs/validation/latest/concepts/fields/#string-constraints) · [Zod strings](https://zod.dev/api#strings)
 :::
 
 ::: {.notes}
@@ -624,7 +624,7 @@ Data validated as it enters the system, catching errors early.
 :::
 
 ::: {.sources}
-Sources: [Pydantic currency](https://docs.pydantic.dev/latest/api/pydantic_extra_types_currency_code/) · [Zod currency](https://zod.dev/api#currency-codes)
+Sources: [Pydantic currency](https://pydantic.dev/docs/validation/latest/api/pydantic-extra-types/pydantic_extra_types_currency_code/) · [Zod currency](https://zod.dev/api#currency-codes)
 :::
 
 ::: {.notes}
@@ -685,8 +685,8 @@ event = Event(
 import { z } from "zod";
 
 const EventSchema = z.object({
-  eventId: z.string().regex(/^\d+$/)
-    .pipe(z.coerce.number().int()),
+  eventId: z.string().regex(z.regexes.integer)
+    .pipe(z.coerce.number<string>().int()),
   timestamp: z.coerce.date(),
   isPublic: z.stringbool(),
   attendees: z.array(z.string()),
@@ -719,7 +719,7 @@ Pydantic coerces by default; Zod requires opt-in.
 :::
 
 ::: {.sources}
-Sources: [Pydantic conversions](https://docs.pydantic.dev/latest/concepts/conversion_table/) · [Zod coercion](https://zod.dev/api#coercion)
+Sources: [Pydantic conversions](https://pydantic.dev/docs/validation/latest/concepts/conversion_table/) · [Zod coercion](https://zod.dev/api#coercion)
 :::
 
 ::: {.notes}
@@ -822,7 +822,7 @@ Map structured errors to fields; avoid exposing raw input or secrets in logs and
 :::
 
 ::: {.sources}
-Sources: [Pydantic errors](https://docs.pydantic.dev/latest/errors/errors/) · [Zod error formatting](https://zod.dev/error-formatting)
+Sources: [Pydantic errors](https://pydantic.dev/docs/validation/latest/errors/errors/) · [Zod error formatting](https://zod.dev/error-formatting)
 :::
 
 ::: {.notes}
@@ -872,7 +872,7 @@ const name = user.name;  // Inferred as string
 :::
 
 ::: {.sources}
-Sources: [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/) · [Zod input and output types](https://zod.dev/basics#inferring-types)
+Sources: [Pydantic models](https://pydantic.dev/docs/validation/latest/concepts/models/) · [Zod input and output types](https://zod.dev/basics#inferring-types)
 :::
 
 ::: {.notes}
@@ -984,7 +984,7 @@ Downstream functions can rely on the parsed type without rechecking it.
 :::
 
 ::: {.sources}
-Sources: [Pydantic model validation](https://docs.pydantic.dev/latest/concepts/models/#validating-data) · [Zod parsing](https://zod.dev/basics#parsing-data)
+Sources: [Pydantic model validation](https://pydantic.dev/docs/validation/latest/concepts/models/#validating-data) · [Zod parsing](https://zod.dev/basics#parsing-data)
 :::
 
 ::: {.notes}
@@ -1027,8 +1027,8 @@ import { expect, it } from "vitest";
 const SignupSchema = z.object({ age: z.int().min(18) });
 
 it("accepts adults and rejects underage signups", () => {
-  expect(SignupSchema.safeParse({ age: 18 }).success).toBe(true);
-  expect(SignupSchema.safeParse({ age: 17 }).success).toBe(false);
+  expect(SignupSchema.validate({ age: 18 })).toBe(true);
+  expect(SignupSchema.validate({ age: 17 })).toBe(false);
 });
 ```
 
@@ -1039,7 +1039,7 @@ Test your chosen rules and error handling; avoid repeating the library's own typ
 :::
 
 ::: {.sources}
-Sources: [Pydantic validation errors](https://docs.pydantic.dev/latest/errors/errors/) · [Zod safeParse](https://zod.dev/basics#handling-errors)
+Sources: [Pydantic validation errors](https://pydantic.dev/docs/validation/latest/errors/errors/) · [Zod validate](https://zod.dev/basics#handling-errors)
 :::
 
 ::: {.notes}
@@ -1140,7 +1140,7 @@ Rejecting unknown fields blocks one mass-assignment path; authorisation is still
 :::
 
 ::: {.sources}
-Sources: [Pydantic extra fields](https://docs.pydantic.dev/latest/concepts/models/#extra-data) · [Zod strictObject](https://zod.dev/api#zstrictobject)
+Sources: [Pydantic extra fields](https://pydantic.dev/docs/validation/latest/concepts/models/#extra-data) · [Zod strictObject](https://zod.dev/api#zstrictobject)
 :::
 
 ::: {.notes}
@@ -1246,7 +1246,7 @@ Use strict types where coercion would hide a mistake. Pydantic's strict JSON mod
 :::
 
 ::: {.sources}
-Sources: [Pydantic strict mode](https://docs.pydantic.dev/latest/concepts/strict_mode/) · [Zod schemas](https://zod.dev/api)
+Sources: [Pydantic strict mode](https://pydantic.dev/docs/validation/latest/concepts/strict_mode/) · [Zod schemas](https://zod.dev/api)
 :::
 
 ::: {.notes}
@@ -1356,7 +1356,7 @@ Schema limits bound downstream work; enforce request-size limits at the server o
 :::
 
 ::: {.sources}
-Sources: [Pydantic fields](https://docs.pydantic.dev/latest/concepts/fields/) · [Zod constraints](https://zod.dev/api)
+Sources: [Pydantic fields](https://pydantic.dev/docs/validation/latest/concepts/fields/) · [Zod constraints](https://zod.dev/api)
 :::
 
 ::: {.notes}
@@ -1483,7 +1483,7 @@ flowchart LR
 :::
 
 ::: {.sources}
-Sources: [Pydantic JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/) · [Zod JSON Schema](https://zod.dev/json-schema)
+Sources: [Pydantic JSON Schema](https://pydantic.dev/docs/validation/latest/concepts/json_schema/) · [Zod JSON Schema](https://zod.dev/json-schema)
 :::
 
 ::: {.notes}
@@ -1585,7 +1585,7 @@ Freezing is shallow: choose immutable nested types when deep immutability matter
 :::
 
 ::: {.sources}
-Sources: [Pydantic faux immutability](https://docs.pydantic.dev/latest/concepts/models/#faux-immutability) · [Zod readonly](https://zod.dev/api#readonly)
+Sources: [Pydantic faux immutability](https://pydantic.dev/docs/validation/latest/concepts/models/#faux-immutability) · [Zod readonly](https://zod.dev/api#readonly)
 :::
 
 ::: {.notes}
@@ -1629,7 +1629,7 @@ Data validation libraries like Pydantic and Zod transform how we build applicati
 :::
 
 ::: {.sources}
-Sources: [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/) · [Zod parsing](https://zod.dev/basics)
+Sources: [Pydantic models](https://pydantic.dev/docs/validation/latest/concepts/models/) · [Zod parsing](https://zod.dev/basics)
 :::
 
 ::: {.notes}
