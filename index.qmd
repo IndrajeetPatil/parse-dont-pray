@@ -685,8 +685,8 @@ event = Event(
 import { z } from "zod";
 
 const EventSchema = z.object({
-  eventId: z.string().regex(/^\d+$/)
-    .pipe(z.coerce.number().int()),
+  eventId: z.string().regex(z.regexes.integer)
+    .pipe(z.coerce.number<string>().int()),
   timestamp: z.coerce.date(),
   isPublic: z.stringbool(),
   attendees: z.array(z.string()),
@@ -1027,8 +1027,8 @@ import { expect, it } from "vitest";
 const SignupSchema = z.object({ age: z.int().min(18) });
 
 it("accepts adults and rejects underage signups", () => {
-  expect(SignupSchema.safeParse({ age: 18 }).success).toBe(true);
-  expect(SignupSchema.safeParse({ age: 17 }).success).toBe(false);
+  expect(SignupSchema.validate({ age: 18 })).toBe(true);
+  expect(SignupSchema.validate({ age: 17 })).toBe(false);
 });
 ```
 
@@ -1039,7 +1039,7 @@ Test your chosen rules and error handling; avoid repeating the library's own typ
 :::
 
 ::: {.sources}
-Sources: [Pydantic validation errors](https://docs.pydantic.dev/latest/errors/errors/) · [Zod safeParse](https://zod.dev/basics#handling-errors)
+Sources: [Pydantic validation errors](https://docs.pydantic.dev/latest/errors/errors/) · [Zod validate](https://zod.dev/basics#handling-errors)
 :::
 
 ::: {.notes}
